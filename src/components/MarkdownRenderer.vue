@@ -1,5 +1,5 @@
 <template>
-    <div v-html="renderedHtml"></div>
+    <div class="markdown-body" v-html="renderedHtml"></div>
 </template>
 
 <script setup lang="ts">
@@ -22,30 +22,50 @@
     )
 </script>
 <style scoped>
-    div {
+    .markdown-body {
         line-height: 1.6;
         color: var(--color-text);
         padding: 0.5em 5em;
+        overflow-wrap: break-word;
     }
-    h1, h2, h3, h4, h5, h6 {
+    .markdown-body :deep(h1),
+    .markdown-body :deep(h2),
+    .markdown-body :deep(h3),
+    .markdown-body :deep(h4),
+    .markdown-body :deep(h5),
+    .markdown-body :deep(h6) {
         margin-top: 1em;
         margin-bottom: 0.5em;
     }
-    p {
+    .markdown-body :deep(p) {
         margin-bottom: 1em;
     }
-    a {
+    .markdown-body :deep(a) {
         color: var(--color-link);
-        text-decoration: underline;
+        text-decoration: none;
+        overflow-wrap: anywhere;
     }
-    pre {
+    .markdown-body :deep(pre) {
         background-color: var(--color-code-bg);
         padding: 1em;
+        margin-bottom: 1em;
+        border-radius: 6px;
         overflow-x: auto;
+        font-family: 'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Source Han Sans SC',
+            '思源黑体', monospace;
     }
-    code {
+    .markdown-body :deep(pre code) {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+    }
+    .markdown-body :deep(code) {
         background-color: var(--color-code-bg);
         padding: 0.2em 0.4em;
         border-radius: 4px;
+        font-size: 0.9em;
+        font-family: 'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Source Han Sans SC',
+            '思源黑体', monospace;
     }
 </style>

@@ -2,7 +2,7 @@
 ---
 CHCAT1320 是一名在校学生，是一名编程爱好者。
 
-她 or 他？主要喜欢研究各种音乐类节奏游戏（音游），喜欢使用 js/ts rust 还原音游画面（音游模拟器）。会在这里分享一些音游模拟器有关知识或者技术，可能会有部分 AI 逆向笔记，还可能有......
+她 or 他？主要喜欢研究各种音乐类节奏游戏（音游），喜欢使用 js/ts rust 还原音游画面（音游模拟器），应该会在这里分享一些音游模拟器有关知识或者技术，可能会有部分 AI 逆向笔记，还可能有......
 
 大致信息
 ---
@@ -14,3 +14,5 @@ CHCAT1320 是一名在校学生，是一名编程爱好者。
   - QQ：1095216448
   - QQ群：1048885587
   - BiliBili：[https://space.bilibili.com/1644970825](https://space.bilibili.com/1644970825)
+  - Twitter：[https://x.com/chcat1320](https://x.com/chcat1320)
+  - Github：[https://github.com/CHCAT1320/](https://github.com/CHCAT1320/)
