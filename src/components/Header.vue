@@ -1,12 +1,31 @@
 <script setup lang="ts">
+    import { ref, watch } from 'vue';
     import HomeIcon from './icon/HomeIcon.vue';
     import PostIcon from './icon/PostIcon.vue';
-    import LightIcon from './icon/lightIcon.vue';
+    import LightIcon from './icon/LightIcon.vue';
     import DarkIcon from './icon/DarkIcon.vue';
 
+    type Theme = 'light' | 'dark';
+
     const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    console.log('Current theme:', root.dataset.theme);
+    const stored = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    const theme = ref<Theme>(
+        stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light',
+    );
+
+    root.dataset.theme = theme.value;
+
+    watch(theme, (value) => {
+        root.dataset.theme = value;
+        localStorage.setItem('theme', value);
+        console.log('Current theme:', value);
+    });
+
+    function toggleTheme() {
+        theme.value = theme.value === 'dark' ? 'light' : 'dark';
+    }
 </script>
 
 <template>
@@ -21,7 +40,7 @@
                 文章
             </router-link>
         </nav>
-        <div class="top-bar-actions">
+        <div class="top-bar-actions" @click="toggleTheme" title="切换主题">
             <span class="light-icon"><LightIcon /></span>
             <span class="dark-icon"><DarkIcon /></span>
         </div>
@@ -79,6 +98,7 @@
         align-items: center;
         gap: 8px;
         margin-right: 8px;
+        cursor: pointer;
     }
     .light-icon,
     .dark-icon {
@@ -86,31 +106,20 @@
         align-items: center;
         width: 24px;
         height: 24px;
-        cursor: pointer;
     }
     .dark-icon {
         display: none;
     }
-    @media (prefers-color-scheme: dark) {
-        .light-icon {
-            display: none;
-        }
-        .dark-icon {
-            display: inline-flex;
-        }
-    }
-    @media (prefers-color-scheme: light) {
-        .light-icon {
-            display: inline-flex;
-        }
-        .dark-icon {
-            display: none;
-        }
-    }
-    [data-theme="dark"] .light-icon  {
+    [data-theme="dark"] .light-icon {
         display: none;
     }
-    [data-theme="light"] .dark-icon {
+    [data-theme="dark"] .dark-icon {
         display: inline-flex;
+    }
+    [data-theme="light"] .light-icon {
+        display: inline-flex;
+    }
+    [data-theme="light"] .dark-icon {
+        display: none;
     }
 </style>
