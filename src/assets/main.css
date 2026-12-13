@@ -1,7 +1,7 @@
 :root {
     color-scheme: light;
     --color-bg: #ffffff;
-    --color-text: #4d4d4d;
+    --color-text: #000;
     --color-text-strong: #000000;
     --color-header-bg: linear-gradient(to bottom, rgb(203, 203, 203), rgba(255, 255, 255, 0));
 }
@@ -9,7 +9,7 @@
 :root[data-theme='dark'] {
     color-scheme: dark;
     --color-bg: #141414;
-    --color-text: #b0b0b0;
+    --color-text: #fff;
     --color-text-strong: #f2f2f2;
     --color-header-bg: linear-gradient(to bottom, #141414, rgba(20, 20, 20, 0));
 }
