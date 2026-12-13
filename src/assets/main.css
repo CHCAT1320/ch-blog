@@ -15,4 +15,6 @@ a.router-link-exact-active {
 body {
     margin: 0;
     padding: 0;
+    font-family: 'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Source Han Sans SC',
+        'Source Han Sans CN', '思源黑体', 'PingFang SC', 'Microsoft YaHei', monospace;
 }
