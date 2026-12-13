@@ -49,7 +49,11 @@
 
 <style scoped>
     header {
-        background: var(--color-header-bg);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: var(--color-bg);
+        background-image: var(--color-header-bg);
         height: 60px;
         display: flex;
         align-items: center;
