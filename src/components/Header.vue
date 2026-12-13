@@ -20,7 +20,7 @@
 
 <style scoped>
     header {
-        background-color: #f5f5f5;
+        background: linear-gradient(to bottom, rgb(203, 203, 203), rgba(255, 255, 255, 0));
         height: 60px;
         display: flex;
         align-items: center;
