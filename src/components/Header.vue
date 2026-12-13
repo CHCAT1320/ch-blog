@@ -1,6 +1,12 @@
 <script setup lang="ts">
     import HomeIcon from './icon/HomeIcon.vue';
     import PostIcon from './icon/PostIcon.vue';
+    import LightIcon from './icon/lightIcon.vue';
+    import DarkIcon from './icon/DarkIcon.vue';
+
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    console.log('Current theme:', root.dataset.theme);
 </script>
 
 <template>
@@ -15,6 +21,10 @@
                 文章
             </router-link>
         </nav>
+        <div class="top-bar-actions">
+            <span class="light-icon"><LightIcon /></span>
+            <span class="dark-icon"><DarkIcon /></span>
+        </div>
     </header>
 </template>
 
@@ -62,5 +72,45 @@
     }
     .header-link.router-link-exact-active .link-icon svg {
         transform: rotate(0deg) scale(1);
+    }
+    .top-bar-actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: 8px;
+    }
+    .light-icon,
+    .dark-icon {
+        display: inline-flex;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+    }
+    .dark-icon {
+        display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+        .light-icon {
+            display: none;
+        }
+        .dark-icon {
+            display: inline-flex;
+        }
+    }
+    @media (prefers-color-scheme: light) {
+        .light-icon {
+            display: inline-flex;
+        }
+        .dark-icon {
+            display: none;
+        }
+    }
+    [data-theme="dark"] .light-icon  {
+        display: none;
+    }
+    [data-theme="light"] .dark-icon {
+        display: inline-flex;
     }
 </style>
