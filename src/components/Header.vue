@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { ref, watch } from 'vue';
     import HomeIcon from './icon/HomeIcon.vue';
-    import PostIcon from './icon/PostIcon.vue';
+    import ArticleIcon from './icon/ArticleIcon.vue';
     import LightIcon from './icon/LightIcon.vue';
     import DarkIcon from './icon/DarkIcon.vue';
 
@@ -35,8 +35,8 @@
                 <span class="link-icon"><HomeIcon /></span>
                 主页
             </router-link>
-            <router-link to="/posts" class="header-link">
-                <span class="link-icon"><PostIcon /></span>
+            <router-link to="/articles" class="header-link">
+                <span class="link-icon"><ArticleIcon /></span>
                 文章
             </router-link>
         </nav>

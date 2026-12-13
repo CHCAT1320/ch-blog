@@ -10,9 +10,9 @@ const router = createRouter({
       component: HomeView,
     },
     {
-        path: '/posts',
-        name: 'posts',
-        component: () => import('../views/PostsView.vue'),
+        path: '/articles',
+        name: 'articles',
+        component: () => import('../views/ArticlesView.vue'),
     }
   ],
 })
