@@ -49,7 +49,7 @@
 
 <style scoped>
     header {
-        background: linear-gradient(to bottom, rgb(203, 203, 203), rgba(255, 255, 255, 0));
+        background: var(--color-header-bg);
         height: 60px;
         display: flex;
         align-items: center;
@@ -122,4 +122,5 @@
     [data-theme="light"] .dark-icon {
         display: none;
     }
+    
 </style>
