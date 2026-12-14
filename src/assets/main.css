@@ -43,3 +43,28 @@ body {
         'Source Han Sans CN', '思源黑体', 'PingFang SC', 'Microsoft YaHei', monospace;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.theme-dark-only {
+    display: none;
+}
+
+html[data-theme='dark'] .theme-dark-only {
+    display: inline;
+}
+
+html[data-theme='dark'] .theme-light-only {
+    display: none;
+}
+
+.markdown-body pre.shiki {
+    background-color: var(--color-code-bg) !important;
+}
+
+html[data-theme='dark'] .shiki {
+    color: var(--shiki-dark) !important;
+}
+
+html[data-theme='dark'] .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: transparent !important;
+}

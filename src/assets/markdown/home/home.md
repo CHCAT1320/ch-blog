@@ -21,6 +21,8 @@ CHCAT1320 是一名在校学生，是一名编程爱好者。
 console.log('Hello!')
 ```
 
-[![Anurag's GitHub stats](https://github-readme-stats.vercel.app/api?username=CHCAT1320&count_private=true&show_icons=true)](https://github.com/anuraghazra/github-readme-stats)
+<a href="https://github.com/anuraghazra/github-readme-stats" class="theme-light-only"><img src="https://github-readme-stats.vercel.app/api?username=CHCAT1320&count_private=true&show_icons=true" alt="Anurag's GitHub stats"></a>
+<a href="https://github.com/anuraghazra/github-readme-stats" class="theme-dark-only"><img src="https://github-readme-stats.vercel.app/api?username=CHCAT1320&count_private=true&show_icons=true&theme=github_dark" alt="Anurag's GitHub stats"></a>
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=CHCAT1320)](https://github.com/anuraghazra/github-readme-stats)
+<a href="https://github.com/anuraghazra/github-readme-stats" class="theme-light-only"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=CHCAT1320" alt="Top Langs"></a>
+<a href="https://github.com/anuraghazra/github-readme-stats" class="theme-dark-only"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=CHCAT1320&theme=github_dark" alt="Top Langs"></a>
