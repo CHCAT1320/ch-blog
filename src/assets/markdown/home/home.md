@@ -16,3 +16,7 @@ CHCAT1320 是一名在校学生，是一名编程爱好者。
   - BiliBili：[https://space.bilibili.com/1644970825](https://space.bilibili.com/1644970825)
   - Twitter：[https://x.com/chcat1320](https://x.com/chcat1320)
   - Github：[https://github.com/CHCAT1320/](https://github.com/CHCAT1320/)
+
+[![Anurag's GitHub stats](https://github-readme-stats.vercel.app/api?username=CHCAT1320&count_private=true&show_icons=true)](https://github.com/anuraghazra/github-readme-stats)
+
+[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=CHCAT1320)](https://github.com/anuraghazra/github-readme-stats)
