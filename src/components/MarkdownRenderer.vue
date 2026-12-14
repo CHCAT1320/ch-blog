@@ -60,6 +60,27 @@
         border-radius: 0;
         font-size: inherit;
     }
+    .markdown-body :deep(pre.shiki code) {
+        display: block;
+        counter-reset: line;
+    }
+    .markdown-body :deep(pre.shiki .line) {
+        display: block;
+        counter-increment: line;
+        position: relative;
+        min-height: 1.55em;
+        padding-left: 2.5em;
+    }
+    .markdown-body :deep(pre.shiki .line)::before {
+        content: counter(line);
+        position: absolute;
+        left: 0;
+        width: 1.8em;
+        text-align: right;
+        color: color-mix(in srgb, var(--color-text) 40%, transparent);
+        user-select: none;
+        pointer-events: none;
+    }
     .markdown-body :deep(code) {
         background-color: var(--color-code-bg);
         padding: 0.2em 0.4em;
