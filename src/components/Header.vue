@@ -30,19 +30,21 @@
 
 <template>
     <header>
-        <nav class="header-nav">
-            <router-link to="/" class="header-link">
-                <span class="link-icon"><HomeIcon /></span>
-                主页
-            </router-link>
-            <router-link to="/articles" class="header-link">
-                <span class="link-icon"><ArticleIcon /></span>
-                文章
-            </router-link>
-        </nav>
-        <div class="top-bar-actions" @click="toggleTheme" title="切换主题">
-            <span class="light-icon"><LightIcon /></span>
-            <span class="dark-icon"><DarkIcon /></span>
+        <div class="header-contect">
+            <nav class="header-nav">
+                <router-link to="/" class="header-link">
+                    <span class="link-icon"><HomeIcon /></span>
+                    主页
+                </router-link>
+                <router-link to="/articles" class="header-link">
+                    <span class="link-icon"><ArticleIcon /></span>
+                    文章
+                </router-link>
+            </nav>
+            <div class="top-bar-actions" @click="toggleTheme" title="切换主题">
+                <span class="light-icon"><LightIcon /></span>
+                <span class="dark-icon"><DarkIcon /></span>
+            </div>
         </div>
     </header>
 </template>
@@ -52,12 +54,33 @@
         position: sticky;
         top: 0;
         z-index: 10;
-        background-color: var(--color-bg);
-        background-image: var(--color-header-bg);
         height: 60px;
         display: flex;
         align-items: center;
         padding: 0 24px;
+    }
+    header::before,
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 -28px;
+        z-index: -1;
+        pointer-events: none;
+    }
+    header::before {
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+        mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    }
+    header::after {
+        background: linear-gradient(
+            to bottom,
+            var(--color-header-fade) 45%,
+            color-mix(in srgb, var(--color-header-fade) 75%, transparent) 62%,
+            color-mix(in srgb, var(--color-header-fade) 35%, transparent) 80%,
+            transparent
+        );
     }
     .header-nav {
         display: flex;
@@ -70,6 +93,18 @@
         align-items: center;
         height: 100%;
         padding: 0 8px;
+        color: color-mix(in srgb, var(--color-text) 62%, transparent);
+        transition: color 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .header-link:hover,
+    .header-link.router-link-exact-active {
+        color: var(--color-text);
+    }
+    .header-contect {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 0 24px;
     }
     .link-icon {
         flex: none;
